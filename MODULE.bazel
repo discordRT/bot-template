@@ -4,7 +4,7 @@ bazel_dep(name = "discord_rt")
 git_override(
     module_name = "discord_rt",
     remote = "https://github.com/discordRT/discord.rt.git",
-    tag = "v0.4.1",
+    tag = "v0.4.2",
 )
 
 bazel_dep(name = "rattle")
