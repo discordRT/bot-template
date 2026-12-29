@@ -1,0 +1,9 @@
+{
+  "name": "discord.rt",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh"
+}

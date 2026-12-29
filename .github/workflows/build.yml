@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Rattle
+        run: bash .devcontainer/setup.sh
+
+      - name: Build the bot
+        run: bazel build //:bot
+
+      - name: Run without a token
+        run: |
+          code=0
+          DISCORD_TOKEN= ./bazel-bin/bot || code=$?
+          test "$code" = 1
