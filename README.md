@@ -28,7 +28,7 @@ set -a && . ./.env && set +a
 bazel run //:bot
 ```
 
-Send `!ping` in a channel the bot can read and it answers `pong`.
+Send `!ping` in a channel the bot can read and it answers `pong`. When the bot cannot go on, it prints the reason: `401: Unauthorized` means the token is wrong, and a missing intent is enabled in the [Developer Portal][developer-portal].
 
 ## Files
 
