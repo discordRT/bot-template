@@ -3,6 +3,7 @@ load("@rattle//bazel:rules.bzl", "rattle_binary")
 rattle_binary(
     name = "bot",
     proved = False,
+    o3 = True,
     deps = [
         "@discord_rt",
         "@rattle//library/std",
